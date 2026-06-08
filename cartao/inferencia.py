@@ -53,7 +53,8 @@ if __name__ == "__main__":
 
     clientes_novos = pd.DataFrame([
         {
-            'LIMIT_BAL': 50000, 'SEX': 'M', 'EDUCATION': 'Middle School',
+        #atrasos constantes e nada pago -> risco alto
+            'LIMIT_BAL': 50000, 'SEX': 'M', 'EDUCATION': 'Middle School ',
             'MARRIAGE': 'Married', 'AGE': 29,
             'PAY_0': 2, 'PAY_2': 2, 'PAY_3': 2, 'PAY_4': 2, 'PAY_5': 2, 'PAY_6': 2,
             'BILL_AMT1': 48000,
@@ -61,12 +62,40 @@ if __name__ == "__main__":
             'PAY_AMT4': 0, 'PAY_AMT5': 0, 'PAY_AMT6': 0,
         },
         {
-            'LIMIT_BAL': 300000, 'SEX': 'F', 'EDUCATION': 'High School',
+            #sempre em dia e pagando bem -> risco baixo
+            'LIMIT_BAL': 300000, 'SEX': 'F', 'EDUCATION': 'High School ',
             'MARRIAGE': 'Widowed', 'AGE': 45,
             'PAY_0': -1, 'PAY_2': -1, 'PAY_3': -1, 'PAY_4': -1, 'PAY_5': -1, 'PAY_6': -1,
             'BILL_AMT1': 12000,
             'PAY_AMT1': 12000, 'PAY_AMT2': 5000, 'PAY_AMT3': 8000,
             'PAY_AMT4': 3000, 'PAY_AMT5': 6000, 'PAY_AMT6': 4000,
+        },
+        {
+            #um atraso recente, depois em dia, pagamentos parciais -> intermediário
+            'LIMIT_BAL': 120000, 'SEX': 'F', 'EDUCATION': 'Elementary School ',
+            'MARRIAGE': 'Married', 'AGE': 38,
+            'PAY_0': 1, 'PAY_2': 0, 'PAY_3': 0, 'PAY_4': 0, 'PAY_5': 0, 'PAY_6': 0,
+            'BILL_AMT1': 65000,
+            'PAY_AMT1': 3000, 'PAY_AMT2': 2500, 'PAY_AMT3': 3000,
+            'PAY_AMT4': 2800, 'PAY_AMT5': 2600, 'PAY_AMT6': 3000,
+        },
+        {
+            #jovem, em dia e quitando grandes parcelas -> risco baixo
+            'LIMIT_BAL': 200000, 'SEX': 'M', 'EDUCATION': 'Short-Cycle Tertiary Education',
+            'MARRIAGE': 'Never Married', 'AGE': 31,
+            'PAY_0': 0, 'PAY_2': 0, 'PAY_3': 0, 'PAY_4': 0, 'PAY_5': 0, 'PAY_6': 0,
+            'BILL_AMT1': 40000,
+            'PAY_AMT1': 15000, 'PAY_AMT2': 12000, 'PAY_AMT3': 10000,
+            'PAY_AMT4': 11000, 'PAY_AMT5': 9000, 'PAY_AMT6': 13000,
+        },
+        {
+            #atrasos crescentes, fatura no limite e quase nada pago -> risco muito alto
+            'LIMIT_BAL': 30000, 'SEX': 'F', 'EDUCATION': 'Middle School ',
+            'MARRIAGE': 'Divorced', 'AGE': 52,
+            'PAY_0': 3, 'PAY_2': 3, 'PAY_3': 2, 'PAY_4': 2, 'PAY_5': 2, 'PAY_6': 2,
+            'BILL_AMT1': 29500,
+            'PAY_AMT1': 0, 'PAY_AMT2': 500, 'PAY_AMT3': 0,
+            'PAY_AMT4': 0, 'PAY_AMT5': 600, 'PAY_AMT6': 0,
         },
     ])
 
